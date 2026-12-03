@@ -69,6 +69,23 @@ blocks:
     coordinate: [320, 12.0]
     rotation: 0
     state: enabled
+- name: analog_const_source_x_0
+  id: analog_const_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: '0.0001'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1200, 592.0]
+    rotation: 0
+    state: enabled
 - name: blocks_complex_to_mag_0
   id: blocks_complex_to_mag
   parameters:
@@ -206,6 +223,25 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [3344, 300.0]
+    rotation: 0
+    state: enabled
+- name: blocks_max_xx_0
+  id: blocks_max_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+    vlen_out: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1472, 592.0]
     rotation: 0
     state: enabled
 - name: blocks_message_debug_0
@@ -959,6 +995,7 @@ blocks:
     state: enabled
 
 connections:
+- [analog_const_source_x_0, '0', blocks_max_xx_0, '0']
 - [blocks_complex_to_mag_0, '0', blocks_divide_xx_0, '0']
 - [blocks_complex_to_mag_1, '0', qtgui_vector_sink_f_0, '0']
 - [blocks_complex_to_mag_squared_0, '0', blocks_moving_average_xx_1, '0']
@@ -967,9 +1004,10 @@ connections:
 - [blocks_delay_1, '0', ieee802_11_sync_long_0, '1']
 - [blocks_divide_xx_0, '0', ieee802_11_sync_short_0, '2']
 - [blocks_divide_xx_0, '0', qtgui_time_sink_x_0, '0']
+- [blocks_max_xx_0, '0', blocks_divide_xx_0, '1']
 - [blocks_moving_average_xx_0, '0', blocks_complex_to_mag_0, '0']
 - [blocks_moving_average_xx_0, '0', ieee802_11_sync_short_0, '1']
-- [blocks_moving_average_xx_1, '0', blocks_divide_xx_0, '1']
+- [blocks_moving_average_xx_1, '0', blocks_max_xx_0, '1']
 - [blocks_multiply_const_vxx_0, '0', blocks_vector_to_stream_0, '0']
 - [blocks_multiply_const_vxx_0, '0', ieee802_11_frame_equalizer_0, '0']
 - [blocks_multiply_xx_0, '0', blocks_moving_average_xx_0, '0']
