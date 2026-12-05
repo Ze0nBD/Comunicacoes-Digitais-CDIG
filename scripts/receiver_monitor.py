@@ -91,6 +91,7 @@ class ReceiverMonitor(QtWidgets.QMainWindow):
         panel.addWidget(self.gain, 0, 5)
         self.equalizer = QtWidgets.QComboBox()
         self.equalizer.addItems(EQUALIZERS)
+        self.equalizer.setCurrentText('STA')
         panel.addWidget(QtWidgets.QLabel('Equalizador'), 0, 6)
         panel.addWidget(self.equalizer, 0, 7)
         panel.addWidget(QtWidgets.QLabel('20 MS/s (fixo)'), 0, 8)
