@@ -418,7 +418,7 @@ blocks:
     label: Equalizer
     short_id: ''
     type: str
-    value: LS
+    value: STA
   states:
     bus_sink: false
     bus_source: false
@@ -584,6 +584,30 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [320, 176.0]
+    rotation: 0
+    state: enabled
+- name: low_pass_filter_0
+  id: low_pass_filter
+  parameters:
+    affinity: ''
+    alias: ''
+    beta: '6.76'
+    comment: ''
+    cutoff_freq: 8.5e6
+    decim: '1'
+    gain: '1'
+    interp: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: samp_rate
+    type: fir_filter_ccf
+    width: 1e6
+    win: window.WIN_HAMMING
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [608, 240.0]
     rotation: 0
     state: enabled
 - name: pcap_path
@@ -1025,10 +1049,11 @@ connections:
 - [ieee802_11_sync_long_0, '0', blocks_stream_to_vector_0, '0']
 - [ieee802_11_sync_short_0, '0', blocks_delay_1, '0']
 - [ieee802_11_sync_short_0, '0', ieee802_11_sync_long_0, '0']
-- [iio_pluto_source_0, '0', blocks_complex_to_mag_squared_0, '0']
-- [iio_pluto_source_0, '0', blocks_delay_0, '0']
-- [iio_pluto_source_0, '0', blocks_multiply_xx_0, '0']
-- [iio_pluto_source_0, '0', ieee802_11_sync_short_0, '0']
+- [iio_pluto_source_0, '0', low_pass_filter_0, '0']
+- [low_pass_filter_0, '0', blocks_complex_to_mag_squared_0, '0']
+- [low_pass_filter_0, '0', blocks_delay_0, '0']
+- [low_pass_filter_0, '0', blocks_multiply_xx_0, '0']
+- [low_pass_filter_0, '0', ieee802_11_sync_short_0, '0']
 - [pdu_pdu_to_tagged_stream_0, '0', qtgui_const_sink_x_0, '0']
 
 metadata:
